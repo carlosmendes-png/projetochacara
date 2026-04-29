@@ -1,0 +1,37 @@
+import { CartilhaNav, CartilhaHero } from "@/components/cartilha/CartilhaShell";
+import { SecaoDepressao } from "@/components/cartilha/SecaoDepressao";
+import { SecaoAutoestima } from "@/components/cartilha/SecaoAutoestima";
+import { SecaoSolidao } from "@/components/cartilha/SecaoSolidao";
+import { SecaoQuiz } from "@/components/cartilha/SecaoQuiz";
+import { SecaoMitos } from "@/components/cartilha/SecaoMitos";
+import { SecaoAjuda } from "@/components/cartilha/SecaoAjuda";
+import { useEffect } from "react";
+
+const Index = () => {
+  useEffect(() => {
+    document.title = "Cartilha Mente Ativa · Saúde mental na pessoa idosa";
+    const meta =
+      document.querySelector('meta[name="description"]') ||
+      Object.assign(document.createElement("meta"), { name: "description" });
+    meta.setAttribute(
+      "content",
+      "Cartilha digital interativa sobre depressão, baixa autoestima e a diferença entre solidão e solitude na pessoa idosa. Projeto Mente Ativa 2026."
+    );
+    if (!meta.parentNode) document.head.appendChild(meta);
+  }, []);
+
+  return (
+    <main className="min-h-screen bg-background">
+      <CartilhaNav />
+      <CartilhaHero />
+      <SecaoDepressao />
+      <SecaoAutoestima />
+      <SecaoSolidao />
+      <SecaoQuiz />
+      <SecaoMitos />
+      <SecaoAjuda />
+    </main>
+  );
+};
+
+export default Index;
